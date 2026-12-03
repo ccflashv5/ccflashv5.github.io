@@ -7,6 +7,8 @@ const copyToast = document.querySelector("#copy-toast");
 const navLinks = [...document.querySelectorAll(".tele-nav a[href^='#page']")];
 let hold = false;
 let liveIndex = 0;
+let liveTimer = 0;
+let clockTimer = 0;
 
 const liveMessages = [
   "需求评审纪要.pdf · 2.4 MB · 已完成 · 来源 MAC-7804",
@@ -33,17 +35,25 @@ function updateLiveLine() {
   updateClock();
 }
 
-updateLiveLine();
-
-if (!reduceMotion.matches) {
-  window.setInterval(updateLiveLine, 4600);
-  window.setInterval(updateClock, 1000);
+function syncMotionPreference() {
+  window.clearInterval(liveTimer);
+  window.clearInterval(clockTimer);
+  if (reduceMotion.matches) return;
+  liveTimer = window.setInterval(updateLiveLine, 4600);
+  clockTimer = window.setInterval(updateClock, 1000);
 }
+
+updateLiveLine();
+syncMotionPreference();
+reduceMotion.addEventListener?.("change", syncMotionPreference);
 
 holdButton?.addEventListener("click", () => {
   hold = !hold;
   holdButton.setAttribute("aria-pressed", String(hold));
   holdButton.textContent = hold ? "RESUME" : "HOLD";
+  const action = hold ? "继续实时状态演示" : "暂停实时状态演示";
+  holdButton.setAttribute("aria-label", action);
+  holdButton.setAttribute("title", action);
   if (!hold) updateLiveLine();
 });
 
@@ -62,6 +72,7 @@ async function copyText(text) {
     await navigator.clipboard.writeText(text);
     showToast("地址已复制到剪贴板");
   } catch {
+    const previousFocus = document.activeElement;
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
@@ -71,6 +82,7 @@ async function copyText(text) {
     area.select();
     const copied = document.execCommand("copy");
     area.remove();
+    previousFocus?.focus?.({ preventScroll: true });
     showToast(copied ? "地址已复制到剪贴板" : "复制失败，请手动选择地址");
   }
 }
@@ -93,7 +105,7 @@ if ("IntersectionObserver" in window) {
       if (!visible) return;
       navLinks.forEach((link) => {
         const selected = link.getAttribute("href") === `#${visible.target.id}`;
-        if (selected) link.setAttribute("aria-current", "page");
+        if (selected) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
     },

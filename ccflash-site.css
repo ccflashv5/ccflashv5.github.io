@@ -307,15 +307,15 @@ summary {
 }
 
 .tele-nav a:hover,
-.tele-nav a[aria-current="page"] {
+.tele-nav a[aria-current] {
   background: var(--amber);
   color: var(--ink);
 }
 
 .tele-nav a:hover .page-key,
 .tele-nav a:hover .nav-label,
-.tele-nav a[aria-current="page"] .page-key,
-.tele-nav a[aria-current="page"] .nav-label {
+.tele-nav a[aria-current] .page-key,
+.tele-nav a[aria-current] .nav-label {
   color: var(--ink);
 }
 
@@ -509,21 +509,27 @@ summary {
 }
 
 .terminal-window {
+  min-width: 0;
   border: 1px solid var(--line-strong);
   background: var(--ink-raised);
 }
 
 .window-bar {
   min-height: 38px;
-  padding: 0 11px;
+  padding: 8px 11px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 4px 12px;
   border-bottom: 1px solid var(--line);
   color: var(--mint);
   font: 400 12px/1.3 var(--display);
   letter-spacing: 0.06em;
+}
+
+.window-bar > * {
+  min-width: 0;
 }
 
 .window-bar b {
@@ -563,9 +569,12 @@ summary {
 .device-row small {
   color: var(--muted);
   font: 400 11px/1.2 var(--display);
+  line-height: 1.35;
+  text-align: right;
 }
 
 .scan-panel {
+  min-width: 0;
   display: grid;
   grid-template-columns: 118px minmax(0, 1fr);
   gap: 15px;
@@ -587,11 +596,19 @@ summary {
   letter-spacing: 0.06em;
 }
 
+.scan-copy {
+  min-width: 0;
+}
+
 .address-button {
   width: 100%;
   margin-top: 9px;
   min-height: 44px;
   padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--paper);
@@ -600,9 +617,27 @@ summary {
   text-align: left;
 }
 
+.copy-hint {
+  flex: none;
+  color: var(--mint);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.address-button > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .address-button:hover {
   background: var(--paper);
   color: var(--ink);
+}
+
+.address-button:hover .copy-hint {
+  color: var(--amber-deep);
 }
 
 .scan-copy small {
@@ -1235,7 +1270,7 @@ summary {
 
 .download-number {
   color: var(--amber-deep);
-  font: 700 clamp(112px, 17vw, 248px)/0.76 var(--display);
+  font: 700 clamp(112px, 12vw, 190px)/0.76 var(--display);
   letter-spacing: -0.04em;
 }
 
@@ -1562,8 +1597,30 @@ summary {
   }
 
   .step-block:last-child {
-    grid-column: span 20;
+    grid-column: 1 / 41;
     padding-left: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.9fr);
+    column-gap: clamp(28px, 6vw, 72px);
+    align-content: start;
+  }
+
+  .step-block:last-child .step-index {
+    grid-column: 1 / -1;
+  }
+
+  .step-block:last-child h3,
+  .step-block:last-child p {
+    grid-column: 1;
+  }
+
+  .step-block:last-child small {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: end;
+    justify-self: end;
+    margin-top: 0;
+    text-align: right;
   }
 
   .step-block h3 {
@@ -1583,6 +1640,10 @@ summary {
   .security-console {
     grid-column: 1 / 41;
     padding: 0;
+  }
+
+  .security-copy {
+    border-right: 0;
   }
 
   .security-console {
@@ -1828,6 +1889,7 @@ summary {
     grid-column: 1 / 41;
     min-height: 280px;
     padding: 24px 0 30px;
+    display: block;
   }
 
   .step-block h3 {
@@ -1837,6 +1899,11 @@ summary {
 
   .step-block p {
     font-size: 14px;
+  }
+
+  .step-block:last-child small {
+    margin-top: 27px;
+    text-align: left;
   }
 
   .security-page {
@@ -2035,15 +2102,13 @@ summary {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .signal-packet {
+    animation: none;
+    transform: translate(100px, 32px);
   }
 
-  .signal-packet {
-    transform: translate(100px, 32px);
+  .action,
+  .copy-toast {
+    transition: none;
   }
 }
